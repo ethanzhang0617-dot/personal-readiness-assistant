@@ -235,7 +235,7 @@ export function TrainView() {
   if (active) {
     return (
       <div className="space-y-6">
-        <PageHeader back={{ href: "/", label: "Today" }} eyebrow="Session in progress" title={recommendation.primary_name} />
+        <PageHeader back={{ href: "/", label: "Today" }} eyebrow="Session in progress" tone="training" title={recommendation.primary_name} />
 
         {isStop ? (
           <StatePanel
@@ -247,7 +247,7 @@ export function TrainView() {
 
         <ActiveSessionPanel active={active} sessionTrace={today.session_trace ?? []} />
 
-        <details className="surface group px-5 py-4">
+        <details className="divider group pt-5">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-[0.9rem] font-semibold">
             Complete session
             <span className="text-[0.74rem] font-normal text-muted">RPE · sets · notes</span>
@@ -273,7 +273,7 @@ export function TrainView() {
   // --------------------------------------------------------------------- //
   return (
     <div className="space-y-6">
-      <PageHeader back={{ href: "/", label: "Today" }} eyebrow="Train" title="Today's session" />
+      <PageHeader back={{ href: "/", label: "Today" }} eyebrow="Train" tone="training" title="Today's session" />
 
       {isStop ? (
         <StatePanel
@@ -283,20 +283,24 @@ export function TrainView() {
         />
       ) : null}
 
-      <section className="surface-raised px-5 py-5">
-        <h2 className="title-hero">{selected?.name ?? recommendation.primary_name}</h2>
-        <p className="mt-2 text-[0.9rem] text-secondary">
-          {[selected?.intensity ?? recommendation.session_demand, selected?.duration ?? recommendation.duration, recommendation.rir_guidance]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-
-        <MuscleFocusMap groups={focusGroups} className="mt-5" />
+      <section className="border-b border-subtle pb-8">
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.9fr)] lg:gap-12">
+          <div>
+            <p className="text-[0.82rem] font-medium text-muted">Recommended session</p>
+            <h2 className="title-hero mt-2">{selected?.name ?? recommendation.primary_name}</h2>
+            <p className="mt-3 text-[0.9rem] text-secondary">
+              {[selected?.intensity ?? recommendation.session_demand, selected?.duration ?? recommendation.duration, recommendation.rir_guidance]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          </div>
+          <MuscleFocusMap groups={focusGroups} />
+        </div>
 
         <Button
           size="lg"
           variant="primary"
-          className="mt-5 w-full"
+          className="mt-6 w-full sm:w-auto"
           disabled={busy || isStop}
           onClick={() => void startSession(selected?.prescription_id ?? null)}
         >
@@ -350,7 +354,7 @@ export function TrainView() {
 
       <details className="divider group pt-5">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-[0.88rem] font-medium">
-          Weekly exposure
+          <span className="text-training">Weekly exposure</span>
           <span className="text-[0.74rem] text-muted">{today.training.exposure.groups.length} muscle groups</span>
         </summary>
         <div className="pt-4">

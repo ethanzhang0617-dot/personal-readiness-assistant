@@ -77,8 +77,8 @@ export function ActiveSessionPanel({
 
   return (
     <div className="space-y-6">
-      <section className="surface-raised px-5 py-5">
-        <h2 className="title-hero">{active.primary_focus ?? "Session"}</h2>
+      <section className="border-b border-subtle pb-7">
+        <h2 className="sr-only">Session guidance</h2>
         <dl className="mt-4 grid grid-cols-3 gap-x-4 gap-y-3">
           <Stat
             label="How hard"
@@ -93,7 +93,7 @@ export function ActiveSessionPanel({
         </dl>
       </section>
 
-      <section className="surface px-5 py-5">
+      <section className="border-b border-subtle pb-7">
         <h3 className="title-section">How does it feel?</h3>
         <p className="label-quiet mt-1">Optional, once per session.</p>
 

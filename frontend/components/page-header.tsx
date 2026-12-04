@@ -8,19 +8,21 @@ import type { ReactNode } from "react";
  */
 export function PageHeader({
   eyebrow,
+  tone = "accent",
   title,
   description,
   back,
   actions,
 }: {
   eyebrow?: string;
+  tone?: "accent" | "recovery" | "sleep" | "training" | "heart" | "hrv" | "ai";
   title: string;
   description?: string;
   back?: { href: string; label: string };
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-5">
+    <div className="mb-7">
       {back ? (
         <Link
           href={back.href}
@@ -32,9 +34,9 @@ export function PageHeader({
       ) : null}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          {eyebrow ? <p className="eyebrow mb-1">{eyebrow}</p> : null}
+          {eyebrow ? <p className="eyebrow mb-2" style={{ color: `var(--${tone === "accent" ? "accent-primary" : `metric-${tone}`})` }}>{eyebrow}</p> : null}
           <h1 className="title-page">{title}</h1>
-          {description ? <p className="mt-1.5 text-[0.84rem] leading-relaxed text-muted">{description}</p> : null}
+          {description ? <p className="mt-2 max-w-[46rem] text-[0.9rem] leading-relaxed text-secondary">{description}</p> : null}
         </div>
         {actions}
       </div>

@@ -1,4 +1,5 @@
 import type { ReadinessStatus } from "@/types/api";
+import { readLocale } from "@/lib/locale";
 
 /** Status colour is paired with a text label everywhere; never colour alone. */
 export function statusTone(status: ReadinessStatus | string): {
@@ -73,7 +74,7 @@ export function formatShortDate(value: string | null | undefined): string {
   if (!value) return "—";
   const parsed = new Date(`${value}T00:00:00`);
   if (Number.isNaN(parsed.getTime())) return value;
-  return parsed.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  return parsed.toLocaleDateString(readLocale(), { day: "numeric", month: "short" });
 }
 
 export function formatNumber(value: number | null | undefined, digits = 1): string {

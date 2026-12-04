@@ -17,7 +17,7 @@ export function ProfileSwitcher() {
   if (profiles.length <= 1) return null;
 
   return (
-    <div className="rounded-[var(--radius-card)] border border-subtle bg-surface-muted p-3">
+    <div className="border-t border-subtle py-4">
       <p className="eyebrow text-muted">Active profile</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {profiles.map((profile) => (

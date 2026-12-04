@@ -9,6 +9,7 @@ import { ProfileSwitcher } from "@/components/profile-switcher";
 import { ResponseDemoControl } from "@/components/response-demo-control";
 import { ScenarioSwitcher } from "@/components/scenario-switcher";
 import { ThemeControl } from "@/components/theme-control";
+import { LanguageControl } from "@/components/language-control";
 import { StatePanel } from "@/components/state-panel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -140,7 +141,7 @@ export function ProfileView() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-[66rem] space-y-6">
       <PageHeader
         eyebrow="Profile"
         title={profile.name}
@@ -277,6 +278,10 @@ export function ProfileView() {
 
       <Section title="Appearance">
         <ThemeControl />
+      </Section>
+
+      <Section title="Language">
+        <LanguageControl />
       </Section>
 
       {profile.is_demo ? (

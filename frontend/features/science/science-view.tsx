@@ -30,7 +30,7 @@ export async function ScienceView() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-[66rem] space-y-6">
       <Link
         href="/profile"
         className="inline-flex min-h-11 items-center gap-1.5 text-[0.75rem] text-muted transition-colors hover:text-foreground md:min-h-9"
@@ -44,12 +44,12 @@ export async function ScienceView() {
         description="What the literature supports, and where this product uses its own heuristics."
       />
 
-      <nav aria-label="Sections" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <nav aria-label="Sections" className="flex flex-wrap gap-x-5 gap-y-1 border-b border-subtle pb-2">
         {nav.map((item) => (
           <a
             key={item.href}
             href={item.href}
-            className="flex min-h-11 shrink-0 items-center rounded-full bg-surface-muted px-3.5 text-[0.78rem] font-medium text-muted transition-colors hover:text-foreground md:min-h-9"
+            className="flex min-h-11 items-center text-[0.78rem] font-medium text-muted transition-colors hover:text-accent md:min-h-9"
           >
             {item.label}
           </a>

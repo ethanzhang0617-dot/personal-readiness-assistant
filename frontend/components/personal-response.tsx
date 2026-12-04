@@ -185,16 +185,16 @@ export function PersonalResponseSummary({ response }: { response: PersonalRespon
   const confidence = response.confidence ?? null;
   return (
     <div className="space-y-3">
-      <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-[var(--radius-control)] bg-subtle">
-        <div className="bg-surface px-3 py-3">
+      <dl className="grid grid-cols-1 divide-y divide-subtle border-y border-subtle sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="py-3 sm:px-3">
           <dt className="text-[0.7rem] text-muted">Complete episodes</dt>
           <dd className="mt-1 text-[0.95rem] font-semibold tabular-nums">{summary.episodes_complete ?? 0}</dd>
         </div>
-        <div className="bg-surface px-3 py-3">
+        <div className="py-3 sm:px-3">
           <dt className="text-[0.7rem] text-muted">Awaiting check-in</dt>
           <dd className="mt-1 text-[0.95rem] font-semibold tabular-nums">{summary.episodes_pending ?? 0}</dd>
         </div>
-        <div className="bg-surface px-3 py-3">
+        <div className="py-3 sm:px-3">
           <dt className="text-[0.7rem] text-muted">Evidence</dt>
           <dd className="mt-1 text-[0.9rem] font-semibold">
             {EVIDENCE_LABELS[String(summary.evidence)] ?? summary.evidence ?? "—"}

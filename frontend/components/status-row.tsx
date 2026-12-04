@@ -17,6 +17,7 @@ export function StatusRow({
   value,
   href,
   detail,
+  category,
   className,
 }: {
   icon?: LucideIcon;
@@ -26,13 +27,14 @@ export function StatusRow({
   value?: ReactNode;
   href?: string;
   detail?: ReactNode;
+  category?: "recovery" | "sleep" | "training" | "heart" | "hrv" | "ai";
   className?: string;
 }) {
   const body = (
     <>
       {Icon ? (
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-muted">
-          <Icon className="h-4 w-4" aria-hidden />
+        <span className="mt-0.5 flex h-8 w-6 shrink-0 items-center justify-center text-muted" style={category ? { color: `var(--metric-${category})` } : undefined}>
+          <Icon className="h-[1.1rem] w-[1.1rem]" aria-hidden />
         </span>
       ) : status ? (
         <span
@@ -44,8 +46,8 @@ export function StatusRow({
 
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline justify-between gap-3">
-          <span className="truncate text-[0.9rem] font-medium">{label}</span>
-          {value ? <span className="shrink-0 text-[0.85rem] font-semibold tabular-nums">{value}</span> : null}
+          <span className="truncate text-[0.9rem] font-medium" style={category ? { color: `var(--metric-${category})` } : undefined}>{label}</span>
+          {value ? <span className="shrink-0 text-[0.85rem] font-semibold tabular-nums" style={category ? { color: `var(--metric-${category})` } : undefined}>{value}</span> : null}
         </span>
         {statusLabel ? (
           <span className="mt-0.5 block text-[0.8rem]" style={status ? { color: statusVar(status) } : undefined}>

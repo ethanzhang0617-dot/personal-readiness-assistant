@@ -342,6 +342,8 @@ def answer_question(question: str, calibrations: Sequence[Mapping[str, Any]]) ->
     text = (question or "").casefold().strip()
     if not text:
         return None
+    if re.search(r"\b(?:what is|what's|define|what does)\s+rir\b", text):
+        return None  # A term definition is not a recorded checkpoint value.
     summary = summarise(calibrations)
     latest = summary["latest"]
 

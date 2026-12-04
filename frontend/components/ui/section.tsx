@@ -16,6 +16,7 @@ export function Section({
   children,
   className,
   divided = true,
+  tone,
 }: {
   eyebrow?: string;
   title?: string;
@@ -24,6 +25,7 @@ export function Section({
   children: ReactNode;
   className?: string;
   divided?: boolean;
+  tone?: "accent" | "recovery" | "sleep" | "training" | "heart" | "hrv" | "ai";
 }) {
   return (
     <section className={cn(divided && "divider pt-6", className)}>
@@ -31,7 +33,7 @@ export function Section({
         <header className="mb-3 flex items-end justify-between gap-3">
           <div className="min-w-0">
             {eyebrow ? <p className="eyebrow mb-1">{eyebrow}</p> : null}
-            {title ? <h2 className="title-section">{title}</h2> : null}
+            {title ? <h2 className="title-section" style={tone ? { color: `var(--${tone === "accent" ? "accent-primary" : `metric-${tone}`})` } : undefined}>{title}</h2> : null}
           </div>
           {action ? <div className="shrink-0">{action}</div> : null}
         </header>

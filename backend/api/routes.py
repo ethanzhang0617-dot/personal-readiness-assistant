@@ -299,7 +299,7 @@ def check_in(payload: CheckInRequest) -> dict[str, Any]:
 def coach_message(payload: CoachMessageRequest) -> dict[str, Any]:
     profile, assessment, rec = _context(payload.profile_id)
     history = [{"role": turn.role, "content": turn.content} for turn in payload.history]
-    return agent_service.answer(payload.question, profile, assessment, rec, history=history)
+    return agent_service.answer(payload.question, profile, assessment, rec, history=history, locale=payload.locale)
 
 
 # --------------------------------------------------------------------------- #
@@ -450,7 +450,7 @@ def _state_coach(payload: CoachStateRequest) -> dict[str, Any]:
             tools_used=agent_service.personal_response_tools(payload.question), intent="response_history")
     history = [{"role": turn.role, "content": turn.content} for turn in payload.history]
     return agent_service.answer(payload.question, profile, assessment, rec, decision=decision,
-                                state=payload.state, history=history)
+                                state=payload.state, history=history, locale=payload.locale)
 
 
 @router.post("/state/feedback", response_model=StateEnvelope)

@@ -37,7 +37,7 @@ export function DecisionTraceView() {
   const recommendation = today.training.recommendation;
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-[64rem] space-y-6">
       <PageHeader
         back={{ href: "/", label: "Today" }}
         eyebrow="Decision trace"

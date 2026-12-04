@@ -176,7 +176,7 @@ export function CheckInView() {
     step = "0.1",
   ) => (
     <label className="block">
-      <span className="text-[0.75rem] text-muted">
+      <span className="text-[0.75rem] font-medium" style={{ color: `var(--metric-${key === "rmssd_ms" ? "hrv" : key === "resting_hr_bpm" ? "heart" : "sleep"})` }}>
         {label} <span className="opacity-70">{unit}</span>
       </span>
       <input
@@ -187,16 +187,17 @@ export function CheckInView() {
         onChange={(event) => setField(key, event.target.value)}
         aria-label={label}
         className={cn(
-          "mt-1.5 min-h-12 w-full rounded-[var(--radius-control)] border bg-surface-muted px-3 text-[0.95rem] font-medium tabular-nums",
+          "mt-1.5 min-h-12 w-full rounded-[var(--radius-control)] border bg-surface-muted px-3 text-[0.95rem] font-semibold tabular-nums",
           errors[key] ? "border-[var(--status-red-line)]" : "border-subtle",
         )}
+        style={{ color: `var(--metric-${key === "rmssd_ms" ? "hrv" : key === "resting_hr_bpm" ? "heart" : "sleep"})` }}
       />
       {errors[key] ? <span className="mt-1 block text-[0.68rem] text-[var(--status-red)]">Use {errors[key]}.</span> : null}
     </label>
   );
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-[58rem] space-y-6">
       <PageHeader
         title="Morning check-in"
         description="Six inputs, about a minute. Readiness recalculates from your own baseline."
@@ -222,7 +223,7 @@ export function CheckInView() {
         </p>
       ) : null}
 
-      <Section title="Overnight signals" divided={false}>
+      <Section title="Overnight signals" tone="accent" divided={false}>
         <div className="grid grid-cols-2 gap-3">
           {numberField("rmssd_ms", "HRV (RMSSD)", "ms")}
           {numberField("resting_hr_bpm", "Resting HR", "bpm", "1")}
@@ -230,12 +231,12 @@ export function CheckInView() {
         </div>
       </Section>
 
-      <Section title="How you feel">
+      <Section title="How you feel" tone="recovery">
         <div className="space-y-3">
           {SCALE_FIELDS.map((field) => (
             <div key={field.key}>
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[0.8rem] font-medium">{field.label}</span>
+                <span className={cn("text-[0.8rem] font-medium", field.key === "sleep_quality" ? "text-sleep" : field.key === "fatigue" ? "text-training" : "text-foreground")}>{field.label}</span>
                 <span className="text-[0.68rem] text-muted">
                   1 {field.low} · 5 {field.high}
                 </span>
@@ -255,6 +256,7 @@ export function CheckInView() {
 
       <Section
         title="Local soreness"
+        tone="training"
         description="Optional. 0 = none · 5 = severe. Soreness is one contextual signal, not a recovery measurement."
       >
         <div className="grid grid-cols-2 gap-x-4 gap-y-2">

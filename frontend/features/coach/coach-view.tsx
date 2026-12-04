@@ -6,9 +6,11 @@ import { useEffect, useRef, useState } from "react";
 
 import { PageHeader } from "@/components/page-header";
 import { AgentRunSummary } from "@/components/agent-run-summary";
+import { useLocale } from "@/components/locale-provider";
 import { RichText } from "@/components/ui/rich-text";
 import { Skeleton } from "@/components/ui/skeleton";
 import { deriveAgentRun } from "@/lib/agent-sources";
+import { coachAnswerLocale, localizeCoachAnswer } from "@/lib/coach-answer-locale";
 import { COACH_MENUS, PRIMARY_QUESTIONS } from "@/lib/coach-questions";
 import { useUserState } from "@/lib/state-provider";
 import type { CoachKind } from "@/types/api";
@@ -32,6 +34,7 @@ const PROVENANCE: Record<CoachKind, { label: string; verified: boolean }> = {
 };
 
 export function CoachView() {
+  const { locale } = useLocale();
   const { ready, chat, askCoach, clearChat, busy } = useUserState();
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -54,6 +57,7 @@ export function CoachView() {
     <div className="mx-auto flex min-h-[calc(100dvh-9rem)] w-full flex-col gap-5 md:max-w-[42rem]">
       <PageHeader
         eyebrow="AI Coach"
+        tone="ai"
         title="Tool-Using Training Agent"
         description="Plans what to check, uses verified training tools, then explains the result."
       />
@@ -79,12 +83,12 @@ export function CoachView() {
               ))}
             </ul>
 
-            <nav aria-label="Coach topics" className="surface-flat px-2 py-1">
+            <nav aria-label="Coach topics" className="divide-y divide-subtle border-y border-subtle">
               {COACH_MENUS.map((menu) => (
                 <Link
                   key={menu.key}
                   href={menu.href}
-                  className="flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-control)] px-3 text-[0.88rem] transition-colors last:border-b-0 hover:bg-surface"
+                  className="flex min-h-14 items-center justify-between gap-3 py-2 text-[0.88rem] transition-colors hover:text-accent"
                 >
                   <span className="font-medium">{menu.title}</span>
                   <span className="flex shrink-0 items-center gap-1 text-[0.74rem] text-muted">
@@ -95,11 +99,11 @@ export function CoachView() {
               ))}
             </nav>
             {/* Quiet provenance: the answer is built from the product's own tools. */}
-            <p className="px-3 text-[0.72rem] text-muted">Powered by verified training tools.</p>
+            <p className="text-[0.72rem] text-muted">Powered by verified training tools.</p>
           </div>
         ) : (
           <>
-            {chat.map((message) => {
+            {chat.map((message, index) => {
               const provenance = message.kind ? PROVENANCE[message.kind] : null;
               if (message.role === "user") {
                 return (
@@ -121,14 +125,16 @@ export function CoachView() {
                     <p
                       className={cn(
                         "text-[0.72rem] font-semibold",
-                        provenance?.verified ? "text-[var(--status-green)]" : "text-muted",
+                        provenance?.verified ? "text-[var(--status-green)]" : "text-ai",
                       )}
                     >
                       {provenance?.verified ? "✓ " : ""}
                       {provenance?.label ?? "Answer"}
                     </p>
                   )}
-                  <RichText text={message.content} />
+                  <div data-no-translate={coachAnswerLocale(chat[index - 1]?.content ?? "", locale) === "en-US" && locale === "zh-CN" ? "" : undefined}>
+                    <RichText text={localizeCoachAnswer(message.content, coachAnswerLocale(chat[index - 1]?.content ?? "", locale))} />
+                  </div>
                   {/* Agent execution surface: real sources only, from the response
                       metadata. A tool trace, never a reasoning trace. */}
                   {run ? (
@@ -168,12 +174,12 @@ export function CoachView() {
                     </li>
                   ))}
                 </ul>
-                <nav aria-label="Coach topics" className="surface-flat px-2 py-1">
+                <nav aria-label="Coach topics" className="divide-y divide-subtle border-y border-subtle">
                   {COACH_MENUS.map((menu) => (
                     <Link
                       key={menu.key}
                       href={menu.href}
-                      className="flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-control)] px-3 text-[0.86rem] transition-colors hover:bg-surface"
+                      className="flex min-h-12 items-center justify-between gap-3 py-2 text-[0.86rem] transition-colors hover:text-accent"
                     >
                       <span className="font-medium">{menu.title}</span>
                       <ChevronRight className="h-4 w-4 text-muted" aria-hidden />
@@ -213,7 +219,7 @@ export function CoachView() {
             event.preventDefault();
             void send(draft);
           }}
-          className="surface-raised flex items-end gap-2 p-1.5 pl-2"
+          className="flex items-end gap-2 rounded-[1.35rem] border border-subtle bg-surface p-1.5 pl-2"
         >
           <label className="sr-only" htmlFor="coach-input">
             Ask the Coach
@@ -236,7 +242,7 @@ export function CoachView() {
             type="submit"
             disabled={busy || draft.trim().length === 0}
             aria-label="Send message"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-opacity disabled:opacity-35"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ai text-[var(--metric-ai-foreground)] transition-opacity disabled:opacity-35"
           >
             <ArrowUp className="h-4 w-4" />
           </button>

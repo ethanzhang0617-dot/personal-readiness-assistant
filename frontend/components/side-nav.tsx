@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageControl } from "@/components/language-control";
 import { NAV_ITEMS, isActivePath } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
@@ -11,9 +12,9 @@ import { cn } from "@/lib/utils";
 export function SideNav() {
   const pathname = usePathname();
   return (
-    <aside className="hidden w-60 shrink-0 border-r border-subtle bg-surface md:flex md:flex-col">
-      <div className="flex h-14 items-center gap-2.5 px-5">
-        <span className="flex h-7 w-7 items-center justify-center rounded-[0.6rem] bg-primary text-[0.68rem] font-bold text-primary-foreground">
+    <aside className="hidden w-60 shrink-0 border-r border-subtle bg-surface-muted/45 lg:flex lg:flex-col">
+      <div className="flex h-14 items-center gap-2.5 px-6">
+        <span className="flex h-7 w-7 items-center justify-center rounded-[0.55rem] bg-primary text-[0.68rem] font-bold text-primary-foreground">
           AT
         </span>
         {/* Compact lockup: the full official title lives in About and the document metadata. */}
@@ -22,7 +23,7 @@ export function SideNav() {
           <span className="block text-[0.66rem] font-medium text-muted">Decision System</span>
         </span>
       </div>
-      <nav aria-label="Primary" className="flex flex-col gap-0.5 px-3 py-3">
+      <nav aria-label="Primary" className="flex flex-col gap-0.5 px-3 py-4">
         {NAV_ITEMS.map((item) => {
           const active = isActivePath(pathname, item.href);
           const Icon = item.icon;
@@ -32,10 +33,10 @@ export function SideNav() {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex h-10 items-center gap-3 rounded-[var(--radius-control)] px-3 text-[0.84rem] transition-colors",
+                "flex h-11 items-center gap-3 rounded-[0.7rem] px-3 text-[0.88rem] transition-colors",
                 active
-                  ? "bg-surface-muted font-semibold text-foreground"
-                  : "font-medium text-muted hover:bg-surface-muted/70 hover:text-foreground",
+                  ? "bg-surface-muted font-semibold text-accent"
+                  : "font-medium text-secondary hover:bg-surface-muted/60 hover:text-foreground",
               )}
             >
               <Icon className={cn("h-4 w-4", active && "text-accent")} />
@@ -44,9 +45,12 @@ export function SideNav() {
           );
         })}
       </nav>
-      <div className="mt-auto flex items-center justify-between gap-2 px-4 py-4">
-        <span className="text-[0.66rem] font-medium tracking-[0.08em] text-muted">V1.4</span>
-        <ThemeToggle />
+      <div className="mt-auto space-y-2 border-t border-subtle px-4 py-4">
+        <LanguageControl compact />
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[0.66rem] font-medium tracking-[0.08em] text-muted">V1.5</span>
+          <ThemeToggle />
+        </div>
       </div>
     </aside>
   );

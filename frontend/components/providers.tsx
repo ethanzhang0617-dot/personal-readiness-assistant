@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 
 import { ThemeProvider } from "@/components/theme-provider";
+import { LocaleProvider } from "@/components/locale-provider";
 import { UserStateProvider } from "@/lib/state-provider";
 
 /**
@@ -11,8 +12,10 @@ import { UserStateProvider } from "@/lib/state-provider";
  */
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider>
-      <UserStateProvider>{children}</UserStateProvider>
-    </ThemeProvider>
+    <LocaleProvider>
+      <ThemeProvider>
+        <UserStateProvider>{children}</UserStateProvider>
+      </ThemeProvider>
+    </LocaleProvider>
   );
 }

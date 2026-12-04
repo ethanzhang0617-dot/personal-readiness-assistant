@@ -16,8 +16,8 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 divider bg-surface/92 backdrop-blur-xl md:hidden"
-      style={{ paddingBottom: "max(env(safe-area-inset-bottom), 6px)", boxShadow: "var(--shadow-nav)" }}
+      className="fixed inset-x-0 bottom-0 z-40 divider bg-background/94 backdrop-blur-xl lg:hidden"
+      style={{ paddingBottom: "max(env(safe-area-inset-bottom), 6px)" }}
     >
       <ul className="flex h-[3.75rem] items-stretch justify-between px-1.5">
         {NAV_ITEMS.map((item) => {
@@ -29,7 +29,7 @@ export function BottomNav() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-full min-h-11 flex-col items-center justify-center gap-1 rounded-[var(--radius-control)] text-[0.66rem] transition-colors",
+                  "flex h-full min-h-11 flex-col items-center justify-center gap-1 text-[0.68rem] transition-colors",
                   active ? "font-semibold text-accent" : "font-medium text-muted",
                 )}
               >

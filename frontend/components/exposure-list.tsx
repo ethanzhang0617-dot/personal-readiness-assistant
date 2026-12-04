@@ -19,14 +19,14 @@ export function ExposureList({ exposure, className }: { exposure: WeeklyExposure
             <li key={group.group}>
               <div className="flex items-baseline justify-between gap-3">
                 <span className="text-[0.86rem] font-medium">{group.group}</span>
-                <span className="text-[0.78rem] tabular-nums text-muted">
+                <span className="text-[0.78rem] font-semibold tabular-nums text-training">
                   {formatNumber(group.value)}
                   {target > 0 ? ` / ${formatNumber(target)}` : ""}
                 </span>
               </div>
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-muted">
                 <div
-                  className={cn("h-full rounded-full", complete ? "bg-[var(--status-green)]" : "bg-accent")}
+                  className={cn("h-full rounded-full", complete ? "bg-[var(--status-green)]" : "bg-training")}
                   style={{ width: `${Math.round(ratio * 100)}%` }}
                 />
               </div>

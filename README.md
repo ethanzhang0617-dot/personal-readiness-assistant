@@ -8,7 +8,7 @@ personal response adaptation, and grounded DeepSeek orchestration.
 **Former project name:** Personal Readiness Assistant
 
 **Historical evolution:** V1.0 Prototype → V1.1 Productization → V1.2 Next.js Migration →
-V1.3 Adaptive Decision Loop → V1.4 Tool-Using Agent
+V1.3 Adaptive Decision Loop → V1.4 Tool-Using Agent → V1.5 Responsive Bilingual Interface
 
 ## CV / Portfolio Project Name
 
@@ -80,6 +80,12 @@ Response, Recommendation Confidence, Decision Trace, Decision Explorer, calibrat
 profile context), and the deterministic engines keep decision authority. Eleven read-only tools, a
 strict structured planner, bounded tool steps, grounding and safety guards, and a subtle
 "Checked N verified sources" trace in the answer. See `docs/V1_4_AGENT_LAYER.md`.
+
+V1.5 redesigns the existing mobile and desktop interfaces around continuous content, direct
+readiness typography, semantic metric colours, restrained dividers, native-style phone navigation
+and a desktop sidebar. The UI supports Simplified Chinese and English, with a browser-language
+default and a persistent manual preference (`pra.locale` in localStorage).
+The same API, deterministic engines, Agent tools and browser-local persistence remain in use.
 
 ## V1.1 reference implementation (Streamlit) — historical
 

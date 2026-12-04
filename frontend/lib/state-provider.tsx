@@ -3,6 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { api } from "@/lib/api";
+import { coachQuestionForApi } from "@/lib/coach-question-locale";
+import { readLocale } from "@/lib/locale";
 import { clearEnvelope, readEnvelope, writeEnvelope } from "@/lib/store";
 import type {
   Calibration,
@@ -432,7 +434,7 @@ export function UserStateProvider({ children }: { children: ReactNode }) {
       const pending: ChatMessage[] = [...chat, { id: `user-${Date.now()}`, role: "user", content: trimmed }];
       setChats({ ...chats, [activeId]: pending });
       setBusy(true);
-      const result = await api.stateCoach(effective, trimmed, history);
+      const result = await api.stateCoach(effective, coachQuestionForApi(trimmed), history, readLocale());
       setBusy(false);
 
       if (!result.ok) {

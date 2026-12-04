@@ -29,6 +29,14 @@ const WINDOWS = [
   { value: 0, label: "All" },
 ];
 
+function signalTone(key: string): "hrv" | "heart" | "sleep" | "training" | "recovery" {
+  if (/rmssd|hrv/i.test(key)) return "hrv";
+  if (/rhr|heart/i.test(key)) return "heart";
+  if (/sleep/i.test(key)) return "sleep";
+  if (/load|fatigue/i.test(key)) return "training";
+  return "recovery";
+}
+
 // Insights: trend-first.
 //
 // Four visual modules — Readiness, Training, Personal response, Evidence — each
@@ -133,7 +141,7 @@ export function InsightsView() {
 
   return (
     <div className="space-y-7">
-      <PageHeader eyebrow="Insights" title="Your week in context" />
+      <PageHeader eyebrow="Insights" tone="ai" title="Your week in context" />
 
       <Segmented
         options={WINDOWS}
@@ -148,10 +156,11 @@ export function InsightsView() {
         }}
       />
 
+      <div className="grid gap-7 md:grid-cols-2 md:gap-0 md:divide-x md:divide-subtle">
       {/* Readiness */}
       <section>
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="title-section">Readiness</h2>
+          <h2 className="title-section text-recovery">Readiness</h2>
           <Link href="/readiness" className="text-[0.78rem] font-medium text-accent">
             View →
           </Link>
@@ -164,22 +173,23 @@ export function InsightsView() {
         </p>
         {readinessSeries ? (
           <div className="mt-3">
-            <Sparkline points={readinessSeries.points} />
+            <p className="mb-1 text-[0.68rem] font-medium text-hrv">HRV trend</p>
+            <Sparkline points={readinessSeries.points} tone="hrv" />
           </div>
         ) : null}
       </section>
 
       {/* Training */}
-      <section className="divider pt-6">
-        <h2 className="title-section">Training</h2>
-        <p className="title-metric mt-2">
+      <section className="divider pt-6 md:border-t-0 md:pl-10 md:pt-0">
+        <h2 className="title-section text-training">Training</h2>
+        <p className="title-metric mt-2 text-training">
           {formatNumber(recentLoad)}
           <span className="ml-1.5 text-[0.78rem] font-normal text-muted">pts · last 7 days</span>
         </p>
         {loadLine ? <p className="mt-1 text-[0.8rem] text-muted">{loadLine}</p> : null}
         {loadSeries ? (
           <div className="mt-3">
-            <Sparkline points={loadSeries.points} />
+            <Sparkline points={loadSeries.points} tone="training" />
           </div>
         ) : null}
 
@@ -209,11 +219,12 @@ export function InsightsView() {
           </div>
         </details>
       </section>
+      </div>
 
       {/* Personal response */}
       <section className="divider pt-6">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="title-section">Personal response</h2>
+          <h2 className="title-section text-ai">Personal response</h2>
           <Link href="/personal-response" className="text-[0.78rem] font-medium text-accent">
             View Personal Response →
           </Link>
@@ -326,8 +337,8 @@ export function InsightsView() {
 
       {/* Evidence */}
       <section className="divider pt-6">
-        <h2 className="title-section">Evidence</h2>
-        <p className="mt-2 text-[1.1rem] font-semibold">{confidence?.state ?? "—"}</p>
+        <h2 className="title-section text-ai">Evidence</h2>
+        <p className="mt-2 text-[1.1rem] font-semibold text-ai">{confidence?.state ?? "—"}</p>
         <p className="mt-1 text-[0.8rem] text-muted">
           {relevantSessions !== null
             ? `Based on ${relevantSessions} relevant session${relevantSessions === 1 ? "" : "s"}`
@@ -359,8 +370,8 @@ export function InsightsView() {
             {signalSeries.map((series) => (
               <div key={series.key}>
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="text-[0.84rem] font-semibold">{series.label}</p>
-                  <p className="text-[0.84rem] font-semibold tabular-nums">
+                  <p className="text-[0.84rem] font-semibold" style={{ color: `var(--metric-${signalTone(series.key)})` }}>{series.label}</p>
+                  <p className="text-[0.84rem] font-semibold tabular-nums" style={{ color: `var(--metric-${signalTone(series.key)})` }}>
                     {formatNumber(series.latest)}
                     <span className="ml-1 text-[0.7rem] font-normal text-muted">{series.unit}</span>
                   </p>
@@ -374,6 +385,7 @@ export function InsightsView() {
                     baseline={series.baseline}
                     unit={series.unit}
                     label={series.label}
+                    tone={signalTone(series.key)}
                   />
                 </div>
               </div>

@@ -293,6 +293,14 @@ def test_coach_does_not_treat_unrelated_questions_as_calibration() -> None:
     """A substring match would read "increase" as "ease"."""
     assert sc.answer_question("Why didn't you increase today's training if I usually recover well?", []) is None
     assert sc.answer_question("Why this workout?", []) is None
+    assert sc.answer_question("What is RIR?", []) is None
+
+
+def test_coach_rir_definition_is_not_a_recorded_checkpoint(client: TestClient) -> None:
+    state = _state(client)
+    payload = client.post("/api/state/coach", json={"state": state, "question": "What is RIR?", "history": []}).json()
+    assert "repetitions in reserve" in payload["answer"]
+    assert payload["agent"]["intent"] == "general_definition"
 
 
 # --------------------------------------------------------------------------- #

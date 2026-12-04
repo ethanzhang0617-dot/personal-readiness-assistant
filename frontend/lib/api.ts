@@ -25,6 +25,7 @@ import type {
   WeeklyExposure,
   WhatIfResponse,
 } from "@/types/api";
+import type { Locale } from "@/lib/locale";
 
 /**
  * The backend URL is the only public value the frontend needs. The DeepSeek
@@ -86,8 +87,8 @@ export const api = {
     request<StateEnvelope>("/api/state/profile", { method: "POST", body: JSON.stringify({ state, edits }) }),
   stateSession: (state: UserState, details: Record<string, unknown>) =>
     request<SessionLogResponse>("/api/state/session", { method: "POST", body: JSON.stringify({ state, ...details }) }),
-  stateCoach: (state: UserState, question: string, history: CoachTurn[]) =>
-    request<CoachMessageResponse>("/api/state/coach", { method: "POST", body: JSON.stringify({ state, question, history }) }),
+  stateCoach: (state: UserState, question: string, history: CoachTurn[], locale: Locale = "en-US") =>
+    request<CoachMessageResponse>("/api/state/coach", { method: "POST", body: JSON.stringify({ state, question, history, locale }) }),
   stateInsights: (state: UserState, window?: number) =>
     request<InsightsResponse>("/api/state/insights", { method: "POST", body: JSON.stringify({ state, window: window ?? null }) }),
   profileOptions: () => request<ProfileOptionsResponse>("/api/profile/options"),

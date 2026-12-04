@@ -4,8 +4,8 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Buttons keep the product's colour contract: charcoal ink for primary actions
- * (which becomes warm white in dark mode), quiet surfaces for secondary
+ * Buttons keep the product's colour contract: action blue for primary actions,
+ * quiet surfaces for secondary
  * actions, and status colours reserved for status.
  */
 export const buttonVariants = cva(
@@ -21,7 +21,7 @@ export const buttonVariants = cva(
       size: {
         sm: "h-9 px-3.5 text-[0.82rem]",
         md: "h-11 px-4",
-        lg: "h-13 px-5 text-[0.95rem] shadow-[var(--shadow-raised)]",
+        lg: "h-13 px-5 text-[0.95rem]",
         icon: "h-11 w-11",
       },
     },

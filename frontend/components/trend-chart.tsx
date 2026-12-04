@@ -21,9 +21,10 @@ interface TrendChartProps {
   baseline?: number | null;
   unit?: string;
   label: string;
+  tone?: "recovery" | "sleep" | "training" | "heart" | "hrv" | "ai";
 }
 
-export function TrendChart({ points, baseline = null, unit = "", label }: TrendChartProps) {
+export function TrendChart({ points, baseline = null, unit = "", label, tone = "recovery" }: TrendChartProps) {
   const [active, setActive] = useState<number | null>(null);
   const frame = useRef<HTMLDivElement | null>(null);
 
@@ -32,7 +33,7 @@ export function TrendChart({ points, baseline = null, unit = "", label }: TrendC
 
   if (values.length < 2) {
     return (
-      <div className="flex h-28 items-center justify-center rounded-[var(--radius-control)] bg-surface-muted text-[0.78rem] text-muted">
+      <div className="flex h-28 items-center justify-center text-[0.82rem] text-muted">
         Not enough recorded data yet — check in for a few more days.
       </div>
     );
@@ -133,7 +134,7 @@ export function TrendChart({ points, baseline = null, unit = "", label }: TrendC
           ) : null}
 
           {segments.map((path) => (
-            <path key={path} d={path} fill="none" stroke="var(--chart-line)" strokeWidth={2} strokeLinecap="round" />
+            <path key={path} d={path} fill="none" stroke={`var(--metric-${tone})`} strokeWidth={2} strokeLinecap="round" />
           ))}
 
           {active !== null && shown?.value !== null && shown?.value !== undefined ? (
@@ -147,7 +148,7 @@ export function TrendChart({ points, baseline = null, unit = "", label }: TrendC
                 strokeWidth={1}
                 opacity={0.5}
               />
-              <circle cx={x(active)} cy={y(shown.value)} r={3.5} fill="var(--chart-line)" />
+              <circle cx={x(active)} cy={y(shown.value)} r={3.5} fill={`var(--metric-${tone})`} />
             </>
           ) : null}
         </svg>

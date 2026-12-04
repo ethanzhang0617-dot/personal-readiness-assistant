@@ -97,7 +97,7 @@ export function DecisionExplorer({ className }: { className?: string }) {
 
       {result ? (
         <div className="space-y-3">
-          <div className="surface px-5 py-4">
+          <div className="border-b border-subtle pb-4">
             <p className="eyebrow">Current</p>
             <p className="mt-1 text-[1.2rem] font-semibold">{result.current.session_demand ?? "—"}</p>
             <p className="mt-0.5 text-[0.78rem] text-muted">{result.current.primary_focus ?? "—"}</p>
@@ -112,7 +112,7 @@ export function DecisionExplorer({ className }: { className?: string }) {
             </div>
           </div>
 
-          <div className="surface-raised px-5 py-4">
+          <div className="border-b border-subtle pb-4">
             <p className="eyebrow">Alternative</p>
             <p className="mt-1 text-[1.2rem] font-semibold" style={{ color: "var(--accent-primary)" }}>
               {result.alternative.session_demand ?? "—"}

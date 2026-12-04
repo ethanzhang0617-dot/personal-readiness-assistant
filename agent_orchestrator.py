@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Mapping, Sequence
@@ -248,10 +249,15 @@ def _tool_payload(results: Sequence[Mapping[str, Any]]) -> str:
 
 
 def build_answer_messages(question: str, history: Sequence[Mapping[str, str]], digest: str,
-                          results: Sequence[Mapping[str, Any]]) -> list[dict[str, str]]:
+                          results: Sequence[Mapping[str, Any]], locale: str = "en-US") -> list[dict[str, str]]:
     """The final answer prompt: verified results only, plus the bounded window."""
     messages: list[dict[str, str]] = [
-        {"role": "system", "content": ai_engine.system_prompt() + "\n" + _ANSWER_ADDENDUM},
+        {"role": "system", "content": ai_engine.system_prompt() + "\n" + _ANSWER_ADDENDUM + "\n"
+         + ("Write the answer in Simplified Chinese. Preserve canonical recorded values, numbers, units and "
+            "session names exactly so the existing grounding checks remain valid. If the user explicitly requests "
+            "another language, follow that request."
+            if locale == "zh-CN" else
+            "Write the answer in English. If the user explicitly requests another language, follow that request.")},
     ]
     for message in history:
         messages.append({"role": str(message.get("role")), "content": str(message.get("content", ""))})
@@ -352,7 +358,8 @@ def run(question: str, profile: Mapping[str, Any], assessment: Mapping[str, Any]
         state: Any | None = None, history: Sequence[Mapping[str, str]] = (),
         secrets: Mapping[str, Any] | None = None,
         provider: ai_engine.DeepSeekCoachProvider | None = None,
-        planner_provider: ai_engine.DeepSeekCoachProvider | None = None) -> dict[str, Any]:
+        planner_provider: ai_engine.DeepSeekCoachProvider | None = None,
+        locale: str = "en-US") -> dict[str, Any]:
     """One Agent turn: verified tools in, grounded answer and trace out."""
     started = time.monotonic()
     profile = dict(profile)
@@ -363,6 +370,13 @@ def run(question: str, profile: Mapping[str, Any], assessment: Mapping[str, Any]
     facts = tool_context.facts
     bounded_history = agent_context.bounded_history(history, MAX_AGENT_HISTORY_MESSAGES, MAX_AGENT_HISTORY_CHARS)
     route = ai_facts.route_question(question, list(history), facts)
+
+    # A terminology question is not a request for the user's recorded RIR.
+    # Resolve it before the calibration planner, without touching any decision rule.
+    if route.kind == "GENERAL" and re.search(r"\b(?:what is|what's|define|what does)\s+rir\b", question.casefold()):
+        return _result(ai_engine.rule_based_answer(question, profile, assessment, recommendation),
+                       ai_engine.PROVIDER_INSTANT, None, strategy="deterministic_fast_path",
+                       intent="general_definition")
 
     fast = _fast_path(question, list(history), profile, assessment, recommendation, route, secrets)
     if fast is not None:
@@ -386,7 +400,7 @@ def run(question: str, profile: Mapping[str, Any], assessment: Mapping[str, Any]
     provider_seconds: float | None = None
     notice: str | None = None
     if use_provider:
-        messages = build_answer_messages(question, bounded_history, digest, results)
+        messages = build_answer_messages(question, bounded_history, digest, results, locale=locale)
         attempt = time.monotonic()
         try:
             draft = answer_provider.complete(messages)

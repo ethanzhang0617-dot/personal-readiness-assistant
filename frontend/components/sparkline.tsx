@@ -10,11 +10,13 @@ export function Sparkline({
   className,
   width = 220,
   height = 48,
+  tone = "recovery",
 }: {
   points: InsightPoint[];
   className?: string;
   width?: number;
   height?: number;
+  tone?: "recovery" | "sleep" | "training" | "heart" | "hrv" | "ai";
 }) {
   const values = points.map((point) => point.value).filter((value): value is number => value !== null);
   if (values.length < 2) {
@@ -55,7 +57,7 @@ export function Sparkline({
           key={path}
           d={path}
           fill="none"
-          stroke="var(--chart-line)"
+          stroke={`var(--metric-${tone})`}
           strokeWidth={2}
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"

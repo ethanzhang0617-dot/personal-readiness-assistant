@@ -15,14 +15,14 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh bg-background">
       <SideNav />
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-12 items-center justify-between gap-3 border-b border-subtle bg-background/80 px-4 backdrop-blur-xl md:h-14 md:px-10">
-          <span className="text-[0.8rem] font-semibold tracking-tight text-foreground md:hidden">
+        <header className="sticky top-0 z-30 flex h-12 items-center justify-between gap-3 border-b border-subtle bg-background/95 px-6 backdrop-blur-xl lg:h-14 lg:px-12">
+          <span className="text-[0.8rem] font-semibold tracking-tight text-foreground lg:hidden">
             Adaptive Training
           </span>
-          <span className="hidden md:block" aria-hidden />
-          <span className="text-[0.66rem] font-medium tracking-[0.08em] text-muted">V1.4</span>
+          <span className="hidden lg:block" aria-hidden />
+          <span className="text-[0.66rem] font-medium tracking-[0.08em] text-muted">V1.5</span>
         </header>
-        <main className="mx-auto w-full max-w-[44rem] flex-1 px-4 pb-[calc(env(safe-area-inset-bottom)+6rem)] pt-4 md:max-w-[62rem] md:px-10 md:pb-20 md:pt-10">
+        <main className="mx-auto w-full max-w-[48rem] flex-1 px-6 pb-[calc(env(safe-area-inset-bottom)+6rem)] pt-7 lg:max-w-[78rem] lg:px-12 lg:pb-20 lg:pt-11">
           {children}
         </main>
       </div>

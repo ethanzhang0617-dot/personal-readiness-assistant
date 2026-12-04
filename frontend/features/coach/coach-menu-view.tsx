@@ -27,7 +27,7 @@ export function CoachMenuView({ menu }: { menu: CoachMenu }) {
 
   return (
     <div className="mx-auto w-full space-y-6 md:max-w-[42rem]">
-      <PageHeader back={{ href: "/coach", label: "Coach" }} eyebrow="Coach" title={menu.title} description={menu.summary} />
+      <PageHeader back={{ href: "/coach", label: "Coach" }} eyebrow="Coach" tone="ai" title={menu.title} description={menu.summary} />
 
       <ul className="space-y-1">
         {menu.questions.map((question) => (

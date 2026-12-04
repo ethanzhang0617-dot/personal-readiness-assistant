@@ -210,6 +210,7 @@ class CoachMessageRequest(ApiModel):
     question: str = Field(min_length=1, max_length=1000)
     profile_id: str | None = None
     history: list[CoachTurn] = Field(default_factory=list)
+    locale: Literal["zh-CN", "en-US"] = "en-US"
 
 
 class CoachToolTrace(ApiModel):
@@ -484,6 +485,7 @@ class CoachStateRequest(ApiModel):
     state: UserState
     question: str = Field(min_length=1, max_length=1000)
     history: list[CoachTurn] = Field(default_factory=list)
+    locale: Literal["zh-CN", "en-US"] = "en-US"
 
 
 # --------------------------------------------------------------------------- #

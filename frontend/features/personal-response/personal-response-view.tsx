@@ -21,12 +21,12 @@ import { cn } from "@/lib/utils";
 // High / Moderate / Low read as visual bands, the interpretation is one line,
 // and every statistic sits behind a deliberate expand.
 
-function bandTone(pattern: string, observations: number): { bg: string; fg: string } {
-  if (observations === 0) return { bg: "var(--surface-secondary)", fg: "var(--text-muted)" };
+function bandTone(pattern: string, observations: number): string {
+  if (observations === 0) return "var(--text-muted)";
   const lower = pattern.toLowerCase();
-  if (lower.includes("poorer")) return { bg: "var(--status-red-soft)", fg: "var(--status-red)" };
-  if (lower.includes("better")) return { bg: "var(--status-green-soft)", fg: "var(--status-green)" };
-  return { bg: "var(--accent-soft)", fg: "var(--accent-primary)" };
+  if (lower.includes("poorer")) return "var(--status-red)";
+  if (lower.includes("better")) return "var(--status-green)";
+  return "var(--accent-primary)";
 }
 
 /** Highest demand first: that is the band the user cares about most. */
@@ -87,10 +87,11 @@ export function PersonalResponseView() {
   const relevant = response.confidence?.relevant_episodes ?? response.relevant_episodes ?? null;
 
   return (
-    <div className="space-y-7">
+    <div className="max-w-[66rem] space-y-7">
       <PageHeader
         back={{ href: "/insights", label: "Insights" }}
         eyebrow="Personal response"
+        tone="ai"
         title="Your response pattern"
       />
 
@@ -101,11 +102,10 @@ export function PersonalResponseView() {
             return (
               <li
                 key={band.band}
-                className="rounded-[var(--radius-card)] px-4 py-4"
-                style={{ backgroundColor: tone.bg }}
+                className="border-b border-subtle py-4 first:border-t"
               >
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="text-[0.7rem] font-semibold tracking-[0.08em] uppercase" style={{ color: tone.fg }}>
+                  <p className="text-[0.7rem] font-semibold tracking-[0.08em] uppercase" style={{ color: tone }}>
                     {band.band} demand
                   </p>
                   <p className="text-[0.72rem] text-muted">
@@ -114,14 +114,14 @@ export function PersonalResponseView() {
                       : "Not enough data"}
                   </p>
                 </div>
-                <p className="mt-1.5 text-[1rem] font-semibold" style={{ color: tone.fg }}>
+                <p className="mt-1.5 text-[1rem] font-semibold">
                   {band.pattern}
                 </p>
               </li>
             );
           })
         ) : (
-          <li className="surface-flat px-4 py-4 text-[0.86rem] text-muted">No demand bands recorded yet.</li>
+          <li className="border-y border-subtle py-4 text-[0.86rem] text-muted">No demand bands recorded yet.</li>
         )}
       </ul>
 

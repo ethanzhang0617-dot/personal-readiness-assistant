@@ -46,7 +46,7 @@ def verified_answer(text: str, notice: str | None = None, tools_used: Sequence[s
 def answer(question: str, profile: Mapping[str, Any], assessment: Mapping[str, Any],
            recommendation: Mapping[str, Any], decision: Mapping[str, Any] | None = None,
            state: Any | None = None, history: Sequence[Mapping[str, str]] = (),
-           secrets: Mapping[str, Any] | None = None) -> dict[str, Any]:
+           secrets: Mapping[str, Any] | None = None, locale: str = "en-US") -> dict[str, Any]:
     """One Coach turn through the Agent orchestrator."""
     result = agent_orchestrator.run(
         question=question,
@@ -56,6 +56,7 @@ def answer(question: str, profile: Mapping[str, Any], assessment: Mapping[str, A
         decision=decision,
         state=state,
         history=history,
+        locale=locale,
         secrets=secrets if secrets is not None else coach_service.server_secrets(),
     )
     result["contract"] = coach_service.contract()

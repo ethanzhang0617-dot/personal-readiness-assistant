@@ -22,7 +22,7 @@ export function ScenarioSwitcher() {
   }, []);
 
   return (
-    <div className="rounded-[var(--radius-card)] border border-subtle bg-surface-muted p-3">
+    <div className="py-3">
       <label className="eyebrow text-muted" htmlFor="scenario">
         Demo scenario
       </label>

@@ -12,10 +12,11 @@ export function DecisionExplorerView() {
   const { today } = useUserState();
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-[54rem] space-y-6">
       <PageHeader
         back={{ href: "/", label: "Today" }}
         eyebrow="What if?"
+        tone="ai"
         title="See how one input would change today's recommendation"
         description="The same deterministic rules, re-run with a single condition changed."
       />

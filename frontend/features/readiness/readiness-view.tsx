@@ -7,7 +7,7 @@ import { ReadinessRing } from "@/components/readiness-ring";
 import { StatePanel } from "@/components/state-panel";
 import { StatusRow } from "@/components/status-row";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatNumber, statusHeadline, statusLabel } from "@/lib/format";
+import { formatNumber, statusHeadline, statusVar } from "@/lib/format";
 import { asNumber, asRecord, asString } from "@/lib/measurements";
 import { useUserState } from "@/lib/state-provider";
 
@@ -22,6 +22,7 @@ interface Contributor {
   label: string;
   icon: LucideIcon;
   status: string;
+  category: "recovery" | "sleep" | "training" | "heart" | "hrv";
   value?: string;
   baseline?: string;
 }
@@ -43,6 +44,7 @@ function buildContributors(
   if (hrvValue !== null) {
     rows.push({
       key: "hrv",
+      category: "hrv",
       label: "HRV",
       icon: HeartPulse,
       status: asString(hrv.status) ?? domainStatus("autonomic"),
@@ -55,6 +57,7 @@ function buildContributors(
   if (rhrValue !== null) {
     rows.push({
       key: "rhr",
+      category: "heart",
       label: "Resting heart rate",
       icon: Activity,
       status: asString(rhr.status) ?? domainStatus("autonomic"),
@@ -66,6 +69,7 @@ function buildContributors(
   const sleepRatio = asNumber(sleep.ratio);
   rows.push({
     key: "sleep",
+    category: "sleep",
     label: "Sleep",
     icon: Moon,
     status: asString(sleep.status) ?? domainStatus("sleep"),
@@ -75,6 +79,7 @@ function buildContributors(
 
   rows.push({
     key: "subjective",
+    category: "recovery",
     label: "Subjective wellness",
     icon: Smile,
     status: domainStatus("subjective"),
@@ -83,6 +88,7 @@ function buildContributors(
 
   rows.push({
     key: "training_load",
+    category: "training",
     label: "Training load",
     icon: Dumbbell,
     status: domainStatus("training_load"),
@@ -133,7 +139,7 @@ export function ReadinessView() {
 
   return (
     <div className="space-y-6">
-      <PageHeader back={{ href: "/", label: "Today" }} eyebrow="Readiness" title="How ready you are today" />
+      <PageHeader back={{ href: "/", label: "Today" }} eyebrow="Readiness" tone="recovery" title="How ready you are today" />
 
       <section className="flex flex-col items-center gap-5 md:flex-row md:items-center md:gap-10">
         <ReadinessRing
@@ -144,8 +150,8 @@ export function ReadinessView() {
           className="shrink-0"
         />
         <div className="min-w-0 text-center md:text-left">
-          <p className="text-[0.95rem] font-semibold" style={{ color: "var(--text-primary)" }}>
-            {statusHeadline(readiness.status)} · {statusLabel(readiness.status)}
+          <p className="text-[0.95rem] font-semibold" style={{ color: statusVar(readiness.status) }}>
+            {statusHeadline(readiness.status)}
           </p>
           <p className="mt-2 text-[0.88rem] leading-relaxed text-secondary">
             {readiness.explanation ?? "No readiness interpretation is available for today."}
@@ -157,15 +163,15 @@ export function ReadinessView() {
       </section>
 
       <section className="divider pt-5">
-        <h2 className="title-section mb-1">Key contributors</h2>
+        <h2 className="title-section mb-1 text-recovery">Key contributors</h2>
         <ul>
           {contributors.map((row) => (
             <li key={row.key} className="hairline last:border-b-0">
               <StatusRow
                 icon={row.icon}
+                category={row.category}
                 label={row.label}
                 status={row.status}
-                statusLabel={statusLabel(row.status)}
                 value={row.value}
                 detail={row.baseline}
               />

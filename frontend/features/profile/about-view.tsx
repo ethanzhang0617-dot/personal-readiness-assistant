@@ -35,7 +35,7 @@ const AGENT_TOOL_GROUPS = [
 
 export function AboutView() {
   return (
-    <div className="space-y-5">
+    <div className="max-w-[58rem] space-y-5">
       <Link
         href="/profile"
         className="inline-flex min-h-11 items-center gap-1.5 text-[0.75rem] text-muted transition-colors hover:text-foreground md:min-h-9"
