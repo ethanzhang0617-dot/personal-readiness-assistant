@@ -9,7 +9,22 @@ export function coachAnswerLocale(question: string, productLocale: Locale): Loca
 }
 
 export function localizeCoachAnswer(answer: string, locale: Locale): string {
-  if (locale === "en-US" || /[\u3400-\u9fff]/.test(answer)) return answer;
+  if (locale === "en-US") return answer;
+  // The grounded provider can answer in Chinese while retaining canonical
+  // English labels from tool data. Localize only those display labels here;
+  // numbers, units, source records and the stored answer remain untouched.
+  if (/[\u3400-\u9fff]/.test(answer)) {
+    return answer
+      .replace(/\bBack \+ Biceps\b/g, "背部＋肱二头肌")
+      .replace(/\b(session demand|readiness|index)\b/gi, (label) => ({
+        "session demand": "训练需求", readiness: "训练准备状态", index: "指数",
+      })[label.toLowerCase()] ?? label)
+      .replace(/\b(GREEN|AMBER|RED|Normal|Reduced|Back|Legs)\b/g, (label) => ({
+        GREEN: "良好", AMBER: "需调整", RED: "需降低负荷",
+        Normal: "常规", Reduced: "降低", Back: "背部", Legs: "下肢",
+      })[label] ?? label)
+      .replace(/(\d+(?:[–-]\d+)?)\s*min\b/g, "$1 分钟");
+  }
   const exact = translateUi(answer, locale);
   if (exact !== answer) return exact;
   // Verified templates mark variable values in Markdown; match their plain text
