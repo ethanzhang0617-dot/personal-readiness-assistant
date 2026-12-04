@@ -23,7 +23,8 @@ export function localizeCoachAnswer(answer: string, locale: Locale): string {
         GREEN: "良好", AMBER: "需调整", RED: "需降低负荷",
         Normal: "常规", Reduced: "降低", Back: "背部", Legs: "下肢",
       })[label] ?? label)
-      .replace(/(\d+(?:[–-]\d+)?)\s*min\b/g, "$1 分钟");
+      .replace(/(\d+(?:[–-]\d+)?)\s*min\b/g, "$1 分钟")
+      .replace(/([\u3400-\u9fff])[ \t]+(?=[\u3400-\u9fff])/g, "$1");
   }
   const exact = translateUi(answer, locale);
   if (exact !== answer) return exact;
