@@ -169,9 +169,9 @@ check("the Coach loading state stays truthful", () => {
   }
 });
 
-check("the Coach identity names the tool-using Agent", () => {
+check("the AI Coach identity keeps the verified-tool explanation", () => {
   const view = readFileSync(new URL("../features/coach/coach-view.tsx", import.meta.url), "utf8");
-  assert.ok(view.includes("Tool-Using Training Agent"));
+  assert.ok(view.includes('title="AI Coach"'));
   assert.ok(view.includes("Plans what to check, uses verified training tools, then explains the result."));
 });
 

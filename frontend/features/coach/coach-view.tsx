@@ -56,9 +56,9 @@ export function CoachView() {
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-9rem)] w-full flex-col gap-5 md:max-w-[42rem]">
       <PageHeader
-        eyebrow="AI Coach"
+        eyebrow="Training guidance"
         tone="ai"
-        title="Tool-Using Training Agent"
+        title="AI Coach"
         description="Plans what to check, uses verified training tools, then explains the result."
       />
 

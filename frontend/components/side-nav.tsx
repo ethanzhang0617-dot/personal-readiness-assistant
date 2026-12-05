@@ -48,7 +48,7 @@ export function SideNav() {
       <div className="mt-auto space-y-2 border-t border-subtle px-4 py-4">
         <LanguageControl compact />
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[0.66rem] font-medium tracking-[0.08em] text-muted">V1.5</span>
+          <span className="text-[0.66rem] font-medium tracking-[0.08em] text-muted">V1.5.1</span>
           <ThemeToggle />
         </div>
       </div>

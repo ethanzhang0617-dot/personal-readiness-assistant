@@ -298,6 +298,7 @@ export function ProfileView() {
       <Section title="Science, data and about">
         <ul>
           {[
+            { href: "/profile/connections", label: "Data Connections", hint: "Xunji and wearable sources · coming soon" },
             { href: "/profile/science", label: "Science & Logic", hint: "Evidence boundaries, heuristics and 13 verified references" },
             { href: "/profile/data", label: "Data, privacy and backup", hint: "What is stored, where it goes, export and import" },
             { href: "/profile/about", label: "About this prototype", hint: "What the product is and what it does not claim" },

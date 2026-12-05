@@ -87,6 +87,11 @@ and a desktop sidebar. The UI supports Simplified Chinese and English, with a br
 default and a persistent manual preference (`pra.locale` in localStorage).
 The same API, deterministic engines, Agent tools and browser-local persistence remain in use.
 
+V1.5.1 adds a Data Connections information page and truthful future import/sync entry points,
+plus a small typed normalization boundary for future providers. Xunji, Apple Health and Garmin
+are **not connected** in this release. The Chinese UI now uses AI教练 and 趋势 in navigation and
+has a copy review across the existing interface. See `docs/V1_5_1_RELEASE.md`.
+
 ## V1.1 reference implementation (Streamlit) — historical
 
 **Release candidate: Personal Readiness Assistant V1.0 — Portfolio Release** (the project's historical name)

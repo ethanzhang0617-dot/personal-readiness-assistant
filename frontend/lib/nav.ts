@@ -10,8 +10,8 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Today", icon: Sun },
   { href: "/train", label: "Train", icon: Dumbbell },
-  { href: "/coach", label: "Coach", icon: MessageCircle },
-  { href: "/insights", label: "Insights", icon: TrendingUp },
+  { href: "/coach", label: "AI Coach", icon: MessageCircle },
+  { href: "/insights", label: "Trends", icon: TrendingUp },
   { href: "/profile", label: "Profile", icon: User },
 ];
 

@@ -1,6 +1,6 @@
 {
   "name": "personal-readiness-assistant-web",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "description": "Responsive Next.js client for the existing Python engines and tool-using training agent.",
   "scripts": {
@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check:store": "node scripts/check-store-migration.mjs",
-    "check:agent": "node scripts/check-agent-visibility.mjs"
+    "check:agent": "node scripts/check-agent-visibility.mjs",
+    "check:data": "node scripts/check-data-integrations.mjs"
   },
   "dependencies": {
     "@musclemap/assets": "1.1.0",

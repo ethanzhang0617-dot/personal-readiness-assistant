@@ -399,6 +399,11 @@ export function TrainView() {
         </div>
       </details>
 
+      <Link href="/profile/connections#xunji" className="divider flex min-h-14 items-center justify-between gap-3 pt-5 text-[0.86rem] font-medium text-accent">
+        <span>Import from Xunji</span>
+        <span className="text-[0.72rem] font-normal text-muted">Coming soon →</span>
+      </Link>
+
       <details className="divider group pt-5">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-[0.88rem] font-medium">
           Log completed workout

@@ -20,7 +20,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             Adaptive Training
           </span>
           <span className="hidden lg:block" aria-hidden />
-          <span className="text-[0.66rem] font-medium tracking-[0.08em] text-muted">V1.5</span>
+          <span className="text-[0.66rem] font-medium tracking-[0.08em] text-muted">V1.5.1</span>
         </header>
         <main className="mx-auto w-full max-w-[48rem] flex-1 px-6 pb-[calc(env(safe-area-inset-bottom)+6rem)] pt-7 lg:max-w-[78rem] lg:px-12 lg:pb-20 lg:pt-11">
           {children}

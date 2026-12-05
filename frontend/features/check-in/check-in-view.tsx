@@ -229,6 +229,10 @@ export function CheckInView() {
           {numberField("resting_hr_bpm", "Resting HR", "bpm", "1")}
           <div className="col-span-2">{numberField("sleep_hours", "Sleep duration", "hours")}</div>
         </div>
+        <Link href="/profile/connections#wearables" className="mt-4 flex min-h-11 items-center justify-between gap-3 border-t border-subtle pt-2 text-[0.82rem] font-medium text-accent">
+          <span>Sync Wearable Data</span>
+          <span className="text-[0.72rem] font-normal text-muted">Coming soon →</span>
+        </Link>
       </Section>
 
       <Section title="How you feel" tone="recovery">

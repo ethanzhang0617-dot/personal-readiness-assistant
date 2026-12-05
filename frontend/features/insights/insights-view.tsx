@@ -141,7 +141,7 @@ export function InsightsView() {
 
   return (
     <div className="space-y-7">
-      <PageHeader eyebrow="Insights" tone="ai" title="Your week in context" />
+      <PageHeader eyebrow="Trends" tone="ai" title="Your week in context" />
 
       <Segmented
         options={WINDOWS}

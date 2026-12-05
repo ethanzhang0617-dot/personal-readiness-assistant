@@ -39,6 +39,12 @@ export function translateUi(source: string, locale: Locale): string {
   }
   const workingSets = source.match(/^(.+): (\d+(?:\.\d+)?) weighted working sets$/);
   if (workingSets) return `${translateUi(workingSets[1], locale)}：${workingSets[2]} 个加权工作组`;
+  const loggedSession = source.match(/^Logged (.+) · (\d+(?:\.\d+)?) pts\.$/);
+  if (loggedSession) return `已记录${translateUi(loggedSession[1], locale)}训练，训练负荷 ${loggedSession[2]} 点。`;
+  const belowTarget = source.match(/^(\d+) muscle groups? below this week's target\.$/);
+  if (belowTarget) return `有 ${belowTarget[1]} 个肌群尚未达到本周目标。`;
+  const feedbackPrompt = source.match(/^(.+) · Three quick answers\. We compare them with your next check-in\.$/);
+  if (feedbackPrompt) return `${translateUi(feedbackPrompt[1], locale)}：回答三个简短问题，之后会与下一次每日评估比较。`;
   const weeklyTarget = source.match(/^, against your current weekly target of (\d+(?:\.\d+)?) weighted working sets(.*)$/);
   if (weeklyTarget) return `，当前每周目标为 ${weeklyTarget[1]} 个加权工作组${weeklyTarget[2] ? "。" + translateUi(weeklyTarget[2].replace(/^\.\s*/, ""), locale) : ""}`;
   const readinessDetail = source.match(/^\(index (\d+) \/ (\d+), baseline confidence (\w+)\)\. Domains: (.+)\.$/);
