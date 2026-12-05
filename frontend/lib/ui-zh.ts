@@ -28,12 +28,12 @@ export const UI_ZH: Record<string, string> = {
   "Caution": "谨慎训练",
   "Recover": "优先恢复",
   "Stop": "停止训练",
-  "Green": "绿色",
-  "Amber": "黄色",
-  "Red": "红色",
-  "GREEN": "绿色",
-  "AMBER": "黄色",
-  "RED": "红色",
+  "Green": "良好",
+  "Amber": "需关注",
+  "Red": "优先恢复",
+  "GREEN": "良好",
+  "AMBER": "需关注",
+  "RED": "优先恢复",
   "NORMAL": "正常",
   "Normal": "正常",
   "Reduced": "降低强度",
@@ -594,7 +594,7 @@ Object.assign(UI_ZH, {
   "ms": "毫秒",
   "· Limited evidence": "· 证据有限",
   "Active scenario:": "当前情境：",
-  "· current readiness GREEN": "· 当前准备状态：绿色",
+  "· current readiness GREEN": "· 当前准备状态良好",
   "readiness": "训练准备状态",
   "s": "",
 });
@@ -635,7 +635,7 @@ Object.assign(UI_ZH, {
   "Today's primary recommendation is": "今日首选训练建议为",
   "For the current": "当前准备状态为",
   "(Normal, 50–65 min). Readiness is GREEN; today's session demand is normal. The selected option follows programme continuity and categorical weekly-exposure priorities. Recent completed sessions and today's local soreness are modifiers, not absolute recovery clocks. Alternatives remain clearly labelled and do not replace the primary recommendation.":
-    "（正常需求，50–65 分钟）。准备状态为绿色，今日训练需求保持正常。所选方案遵循训练计划连续性与本周训练量优先级。近期训练和局部酸痛是调整因素，不代表固定恢复时钟。备选方案会明确标注，不替代首选建议。",
+    "（正常需求，50–65 分钟）。准备状态良好，今日训练需求保持正常。所选方案遵循训练计划连续性与本周训练量优先级。近期训练和局部酸痛是调整因素，不代表固定恢复时钟。备选方案会明确标注，不替代首选建议。",
   "status: Planned training can generally proceed, subject to your warm-up response and context. Maintain normal recovery habits and continue monitoring your trends.":
     "时，通常可以按计划训练，但仍应结合热身反应和实际情况。保持常规恢复习惯，并继续观察趋势。",
   "Weekly exposure covers the last seven days including today and is measured in weighted working sets (direct sets count as 1.0 and mapped secondary sets as 0.5) - not days and not sessions.":

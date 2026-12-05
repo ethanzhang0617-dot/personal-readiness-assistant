@@ -45,7 +45,7 @@ export function translateUi(source: string, locale: Locale): string {
   if (readinessDetail) {
     const domains = readinessDetail[4].replaceAll("autonomic", "自主神经").replaceAll("sleep", "睡眠")
       .replaceAll("subjective", "主观感受").replaceAll("training_load", "训练负荷")
-      .replaceAll("AMBER", "黄色").replaceAll("GREEN", "绿色").replaceAll("RED", "红色");
+      .replaceAll("AMBER", "需关注").replaceAll("GREEN", "良好").replaceAll("RED", "优先恢复");
     return `（指数 ${readinessDetail[1]}／${readinessDetail[2]}，基线数据充分度 ${translateUi(readinessDetail[3], locale)}）。各维度：${domains}。`;
   }
   const shortDate = source.match(/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/);

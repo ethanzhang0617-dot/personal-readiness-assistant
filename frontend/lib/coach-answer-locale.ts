@@ -63,9 +63,9 @@ export function localizeCoachAnswer(answer: string, locale: Locale): string {
     const domains = readiness[5].split(", ").map((part) => {
       const [name, state] = part.split(" ");
       const label: Record<string, string> = { autonomic: "自主神经", sleep: "睡眠", subjective: "主观感受", training_load: "训练负荷" };
-      return `${label[name] ?? name} ${translateUi(state, locale)}`;
+      return `${label[name] ?? name}：${translateUi(state, locale)}`;
     });
-    return `今日训练准备状态为 ${translateUi(readiness[1], locale)}，指数 ${readiness[2]}／${readiness[3]}，基线数据充分度为${translateUi(readiness[4], locale)}。各维度：${domains.join("、")}。`;
+    return `今日训练准备状态为${translateUi(readiness[1], locale)}，指数 ${readiness[2]}／${readiness[3]}，基线数据充分度为${translateUi(readiness[4], locale)}。各维度：${domains.join("、")}。`;
   }
 
   const recommendation = answer.match(/^Today's primary recommendation is (.+?) \(([^,]+), ([^)]+)\)\. (.+)$/);
