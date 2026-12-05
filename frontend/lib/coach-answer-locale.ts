@@ -19,9 +19,10 @@ export function localizeCoachAnswer(answer: string, locale: Locale): string {
       .replace(/\b(session demand|readiness|index)\b/gi, (label) => ({
         "session demand": "训练需求", readiness: "训练准备状态", index: "指数",
       })[label.toLowerCase()] ?? label)
-      .replace(/\b(GREEN|AMBER|RED|Normal|Reduced|Back|Legs)\b/g, (label) => ({
+      .replace(/\b(GREEN|AMBER|RED|Normal|Reduced|Back|Legs|Insufficient|Limited|Developing|Strong)\b/g, (label) => ({
         GREEN: "良好", AMBER: "需调整", RED: "需降低负荷",
         Normal: "常规", Reduced: "降低", Back: "背部", Legs: "下肢",
+        Insufficient: "不足", Limited: "有限", Developing: "形成中", Strong: "充分",
       })[label] ?? label)
       .replace(/(\d+(?:[–-]\d+)?)\s*min\b/g, "$1 分钟")
       .replace(/([\u3400-\u9fff])[ \t]+(?=[\u3400-\u9fff])/g, "$1");
